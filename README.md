@@ -2,6 +2,28 @@
 
 # 📝 Sentiment Analysis of Customer Reviews Using NLP & Machine Learning  
 
+## Review Desk · personal extension
+
+Which complaints deserve a closer look? Paste up to 500 anonymised English reviews, filter by topic and tone, inspect the matched words and correct any label. Export counts for the full batch without the review text.
+
+This AI-assisted browser demo uses 12 fictional examples and simple word lists. It is separate from the original Ai Variant internship analysis below. It runs without a server-side model or external API. No original data, notebooks or model files are required to serve the demo.
+
+Run from the repository root with Python 3 and open [Review Desk locally](http://127.0.0.1:4224/).
+
+```sh
+python3 -m http.server 4224 --bind 127.0.0.1 --directory docs
+```
+
+Test the rules and aggregate export with Node.js 22.
+
+```sh
+node --test tests/reviews.test.mjs
+```
+
+**Example** — “Great taste but late delivery” receives a mixed label and appears under both Taste and Delivery. Each review counts once in the overall total. Topic counts can overlap. A manual label replaces the automatic result until you reset, reload or replace the batch.
+
+**Limits** — One review per line, up to 200,000 characters per batch. Only immediate negations are recognised. Sarcasm, more complex sentences and vocabulary outside the lists can produce incorrect labels. The original model evaluation does not apply to these rules.
+
 ## 📌 Overview  
 This project leverages **Natural Language Processing (NLP)** and **Machine Learning** techniques to analyze and classify **Amazon fine food reviews** as **Positive or Negative**. The dataset contains over **568,454 customer reviews spanning 10+ years**.  
 We compare multiple ML models to find the best-performing one and deploy the final model as a **Streamlit Web Application**.  

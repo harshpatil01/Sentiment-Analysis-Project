@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Review desk · Customer feedback</title>
+    <link rel="stylesheet" href="desk.css" />
+    <script type="module" src="desk.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <strong>✳ Review desk</strong>
+      <nav>
+        <a href="#method">Method</a
+        ><a href="https://github.com/harshpatil01/Sentiment-Analysis-Project"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <small>Feedback analysis</small>
+          <h1>
+            What’s going wrong<br />
+            <em>for customers?</em>
+          </h1>
+          <p>
+            Sort English reviews by topic and tone. Check the words behind each
+            label before sharing a summary.
+          </p>
+          <div class="actions">
+            <button id="open">Paste reviews</button
+            ><button id="export">Export totals ↓</button>
+          </div>
+        </div>
+        <svg viewBox="0 0 360 245" aria-hidden="true">
+          <ellipse cx="176" cy="216" rx="150" ry="15" fill="#163a37" />
+          <g
+            stroke="#122d2d"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="5"
+          >
+            <g transform="rotate(-8 140 95)">
+              <path
+                d="M56 24h171q24 0 24 24v74q0 22-24 22h-92l-55 39 5-39H56q-24 0-24-22V48q0-24 24-24Z"
+                fill="#ffb394"
+              />
+              <path
+                d="M77 62l18 6m42 0 18-6M89 111q24-29 54 0"
+                fill="none"
+                stroke-width="8"
+              />
+            </g>
+            <g transform="rotate(7 237 146)">
+              <path
+                d="M164 82h138q21 0 21 21v60q0 23-22 23h-9l5 36-49-36h-84q-22 0-22-23v-60q0-21 22-21Z"
+                fill="#d9f691"
+              />
+              <path
+                d="M195 120v6m69-6v6m-65 19q30 36 61 0"
+                fill="none"
+                stroke-width="9"
+              />
+            </g>
+            <path
+              d="M294 9q0 28 27 30-27 2-27 28-2-26-27-28 25-2 27-30M34 166q0 17 17 18-17 1-17 18-1-17-17-18 16-1 17-18"
+              fill="#fff5df"
+            />
+          </g>
+        </svg>
+      </section>
+      <div class="line">
+        <strong id="source"></strong
+        ><button class="link" id="reset">Restore sample</button>
+      </div>
+      <div id="filters" aria-label="Filter by tone"></div>
+      <div class="grid">
+        <aside>
+          <h2>Topics</h2>
+          <p>One review can cover several topics.</p>
+          <div id="topics"></div>
+        </aside>
+        <section class="queue">
+          <div class="line">
+            <h2 id="count" aria-live="polite"></h2>
+            <button class="link" id="clear">Clear filters</button>
+          </div>
+          <div id="rows"></div>
+          <button id="more">Show more</button>
+        </section>
+      </div>
+      <section id="method">
+        <h2>How labels work</h2>
+        <p>
+          This personal, AI-assisted extension uses simple English word lists
+          and fictional examples. Opposing signals give a mixed label. No
+          matches give an unclear label. A negation directly before a recognised
+          word can reverse it. Sarcasm, context and unfamiliar wording can
+          mislead these rules.
+        </p>
+        <p>
+          The original internship project compares machine-learning models
+          separately. This page works in your browser. Export includes aggregate
+          counts for the entire batch, including manual changes. Reloading
+          clears your reviews and edits.
+        </p>
+      </section>
+    </main>
+    <dialog id="input">
+      <h2>Review a batch</h2>
+      <p>
+        Paste anonymised English feedback, one review per line. Up to 500
+        reviews and 200,000 characters. This replaces the current batch and
+        manual labels.
+      </p>
+      <label
+        >Reviews<textarea
+          id="text"
+          rows="8"
+          placeholder="The coffee was great but delivery was slow."
+        ></textarea>
+      </label>
+      <p role="alert" id="error"></p>
+      <div class="actions">
+        <button id="apply">Analyse reviews</button
+        ><button id="cancel">Cancel</button>
+      </div>
+    </dialog>
+  </body>
+</html>
