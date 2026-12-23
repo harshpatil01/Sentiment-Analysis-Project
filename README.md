@@ -1,4 +1,6 @@
-# 📝 Sentiment Analysis of Customer Reviews Using NLP & Machine Learning
+# Review Desk
+
+**Customer Feedback & Sentiment Analysis**
 
 [Open Review Desk in your browser](https://harshpatil01.github.io/Sentiment-Analysis-Project/) · Personal demo with synthetic examples
 
@@ -24,7 +26,7 @@ node --test tests/reviews.test.mjs
 
 **Limits** — One review per line, up to 200,000 characters per batch. Only immediate negations are recognised. Sarcasm, more complex sentences and vocabulary outside the lists can produce incorrect labels. The original model evaluation does not apply to these rules.
 
-## 📌 Overview  
+## Sentiment Analysis of Customer Reviews – Original Training Project  
 This project leverages **Natural Language Processing (NLP)** and **Machine Learning** techniques to analyze and classify **Amazon fine food reviews** as **Positive or Negative**. The dataset contains over **568,454 customer reviews spanning 10+ years**.  
 We compare multiple ML models to find the best-performing one and deploy the final model as a **Streamlit Web Application**.  
 
