@@ -12,6 +12,7 @@
     <meta name="twitter:title" content="Review Desk" />
     <link rel="stylesheet" href="desk.css" />
     <script type="module" src="desk.mjs"></script>
+    <script type="module" src="inbox.mjs"></script>
   </head>
   <body>
     <header>
@@ -40,42 +41,17 @@
             ><button id="export">Export totals ↓</button>
           </div>
         </div>
-        <svg viewBox="0 0 360 245" aria-hidden="true">
-          <ellipse cx="176" cy="216" rx="150" ry="15" fill="#163a37" />
-          <g
-            stroke="#122d2d"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            stroke-width="5"
-          >
-            <g transform="rotate(-8 140 95)">
-              <path
-                d="M56 24h171q24 0 24 24v74q0 22-24 22h-92l-55 39 5-39H56q-24 0-24-22V48q0-24 24-24Z"
-                fill="#ffb394"
-              />
-              <path
-                d="M77 62l18 6m42 0 18-6M89 111q24-29 54 0"
-                fill="none"
-                stroke-width="8"
-              />
-            </g>
-            <g transform="rotate(7 237 146)">
-              <path
-                d="M164 82h138q21 0 21 21v60q0 23-22 23h-9l5 36-49-36h-84q-22 0-22-23v-60q0-21 22-21Z"
-                fill="#d9f691"
-              />
-              <path
-                d="M195 120v6m69-6v6m-65 19q30 36 61 0"
-                fill="none"
-                stroke-width="9"
-              />
-            </g>
-            <path
-              d="M294 9q0 28 27 30-27 2-27 28-2-26-27-28 25-2 27-30M34 166q0 17 17 18-17 1-17 18-1-17-17-18 16-1 17-18"
-              fill="#fff5df"
-            />
-          </g>
-        </svg>
+        <section class="inbox" aria-labelledby="inbox-title">
+          <div class="inbox-head">
+            <h2 id="inbox-title"><i aria-hidden="true"></i>Incoming</h2>
+            <span id="inbox-count"></span>
+          </div>
+          <ol id="inbox" aria-live="off"></ol>
+          <div class="inbox-foot">
+            <span>Replaying the fictional sample · labelled in your browser</span>
+            <button type="button" id="inbox-pause">Pause</button>
+          </div>
+        </section>
       </section>
       <div class="line">
         <strong id="source"></strong
